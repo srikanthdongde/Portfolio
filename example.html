@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Srikanth Dongde — Full Stack Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --black:#0D0D0D;--dark:#141414;--card:#1A1A1A;--border:#2A2A2A;
+  --white:#F5F4F0;--muted:#888;--accent:#E8D5B0;--purple:#A78BFA;
+  --green:#6EE7B7;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.25rem 3rem;background:rgba(13,13,13,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.logo{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--white);text-decoration:none}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:.875rem;transition:color .2s}
+.nav-links a:hover{color:var(--white)}
+.nav-cv{border:1px solid var(--border);color:var(--white)!important;padding:.45rem 1.25rem;border-radius:50px;font-size:.8rem!important;transition:border-color .2s,background .2s!important}
+.nav-cv:hover{border-color:var(--accent)!important;background:rgba(232,213,176,.06)!important}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:8rem 3rem 4rem;max-width:1200px;margin:0 auto;position:relative}
+.hero-tag{display:flex;align-items:center;gap:.625rem;font-size:.8rem;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;margin-bottom:2rem}
+.hero-tag span{width:32px;height:1px;background:var(--muted)}
+.availability{display:inline-flex;align-items:center;gap:.5rem;font-size:.8rem;background:rgba(110,231,183,.08);color:var(--green);border:1px solid rgba(110,231,183,.2);padding:.35rem 1rem;border-radius:50px;margin-bottom:1.5rem}
+.availability i{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse-dot 2s ease-in-out infinite}
+@keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.4}}
+h1{font-family:'Playfair Display',serif;font-size:clamp(3rem,7vw,6rem);line-height:1.05;font-weight:700;margin-bottom:1.5rem}
+h1 em{font-style:italic;color:var(--accent)}
+.hero-desc{color:var(--muted);font-size:1.05rem;line-height:1.75;max-width:520px;font-weight:300;margin-bottom:2.5rem}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-light{background:var(--white);color:var(--black);border:none;padding:.75rem 2rem;border-radius:50px;font-size:.9rem;font-weight:500;cursor:pointer;font-family:'Outfit',sans-serif;text-decoration:none;transition:opacity .2s}
+.btn-light:hover{opacity:.9}
+.btn-outline{background:transparent;color:var(--white);border:1px solid var(--border);padding:.75rem 2rem;border-radius:50px;font-size:.9rem;cursor:pointer;font-family:'Outfit',sans-serif;text-decoration:none;transition:border-color .2s}
+.btn-outline:hover{border-color:var(--muted)}
+.tech-ticker{margin-top:4rem;overflow:hidden;mask-image:linear-gradient(to right,transparent,black 15%,black 85%,transparent)}
+.ticker-track{display:flex;gap:2rem;width:max-content;animation:ticker 20s linear infinite}
+.ticker-track:hover{animation-play-state:paused}
+.tick-item{display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:var(--muted);white-space:nowrap}
+.tick-item span{color:var(--accent)}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ── ABOUT ── */
+.section{padding:6rem 3rem;max-width:1200px;margin:0 auto}
+.section-tag{display:flex;align-items:center;gap:.625rem;font-size:.75rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.25rem}
+.section-tag span{width:28px;height:1px;background:var(--muted)}
+h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.2rem);line-height:1.15;margin-bottom:2rem}
+h2 em{font-style:italic;color:var(--accent)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.about-text{color:var(--muted);font-size:1rem;line-height:1.8;font-weight:300}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem}
+.stat-num{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;color:var(--white);line-height:1}
+.stat-label{font-size:.8rem;color:var(--muted);margin-top:.25rem}
+.about-pills{margin-top:1.5rem;display:flex;flex-direction:column;gap:.75rem}
+.about-pill{display:flex;align-items:center;gap:.875rem;padding:.875rem 1rem;background:var(--card);border:1px solid var(--border);border-radius:12px;font-size:.85rem;color:var(--muted)}
+.about-pill i{font-size:1.1rem;width:20px;text-align:center}
+
+/* ── SKILLS ── */
+.skills-section{background:var(--dark);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:5rem 3rem}
+.skills-inner{max-width:1200px;margin:0 auto}
+.skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:2.5rem}
+.skill-group{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.25rem}
+.skill-group-title{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.875rem}
+.skill-tags{display:flex;flex-wrap:wrap;gap:.375rem}
+.skill-tag{font-size:.8rem;background:rgba(255,255,255,.05);color:var(--white);padding:.3rem .75rem;border-radius:50px;border:1px solid var(--border)}
+
+/* ── PROJECTS ── */
+.projects-section{padding:6rem 3rem;max-width:1200px;margin:0 auto}
+.proj-list{display:flex;flex-direction:column;gap:1px;margin-top:2.5rem;border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.proj-item{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2rem;padding:1.5rem 2rem;background:var(--card);border-bottom:1px solid var(--border);transition:background .2s}
+.proj-item:last-child{border-bottom:none}
+.proj-item:hover{background:#1f1f1f}
+.proj-num{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--border);font-weight:700;width:40px}
+.proj-info h3{font-size:1rem;font-weight:500;margin-bottom:.375rem}
+.proj-info p{font-size:.85rem;color:var(--muted);line-height:1.6;font-weight:300}
+.proj-tags{display:flex;gap:.375rem;flex-wrap:wrap;margin-top:.5rem}
+.ptag{font-size:.75rem;background:rgba(255,255,255,.05);color:var(--muted);padding:.2rem .625rem;border-radius:50px;border:1px solid var(--border)}
+.proj-link{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;font-size:.9rem;transition:border-color .2s,color .2s;flex-shrink:0}
+.proj-link:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ── CERTIFICATIONS ── */
+.certs-section{background:var(--dark);border-top:1px solid var(--border);padding:6rem 0 5rem}
+.certs-header{padding:0 3rem;max-width:1200px;margin:0 auto 3.5rem}
+.certs-header .section-tag{margin-bottom:1rem}
+
+/* Carousel */
+.cert-carousel-wrap{position:relative;overflow:hidden}
+.cert-carousel-wrap::before,.cert-carousel-wrap::after{content:'';position:absolute;top:0;bottom:0;width:120px;z-index:10;pointer-events:none}
+.cert-carousel-wrap::before{left:0;background:linear-gradient(to right,var(--dark),transparent)}
+.cert-carousel-wrap::after{right:0;background:linear-gradient(to left,var(--dark),transparent)}
+.cert-carousel{display:flex;gap:1.5rem;padding:0 3rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;user-select:none}
+.cert-carousel::-webkit-scrollbar{display:none}
+.cert-carousel.dragging{cursor:grabbing}
+
+.cert-card{flex-shrink:0;width:380px;scroll-snap-align:center;background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:border-color .3s,transform .3s}
+.cert-card:hover{border-color:#444;transform:translateY(-4px)}
+.cert-preview{width:100%;height:220px;background:#f5f5f5;overflow:hidden;position:relative}
+.cert-preview iframe{width:100%;height:100%;border:none;pointer-events:none;transform:scale(1);transform-origin:top left}
+.cert-preview-img{width:100%;height:100%;object-fit:cover;object-position:top}
+.cert-preview-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#f0f0f0;font-family:serif;font-size:1rem;color:#666;text-align:center;padding:1rem;line-height:1.4}
+.cert-body{padding:1.25rem 1.5rem}
+.cert-source{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
+.cert-name{font-size:.95rem;font-weight:500;color:var(--white);line-height:1.4;margin-bottom:.375rem}
+.cert-date{font-size:.8rem;color:var(--muted)}
+.cert-verify{display:inline-flex;align-items:center;gap:.375rem;margin-top:.75rem;font-size:.75rem;color:var(--accent);text-decoration:none;opacity:.8;transition:opacity .2s}
+.cert-verify:hover{opacity:1}
+
+/* Carousel nav */
+.carousel-nav{display:flex;justify-content:flex-end;gap:.5rem;padding:.75rem 3rem 0;max-width:1200px;margin:0 auto}
+.cnav-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.85rem;transition:border-color .2s,color .2s}
+.cnav-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ── CONTACT ── */
+.contact-section{padding:6rem 3rem;max-width:1200px;margin:0 auto;text-align:center}
+.contact-section h2{font-size:clamp(2.5rem,5vw,4rem);margin-bottom:1rem}
+.contact-section p{color:var(--muted);font-size:1rem;max-width:480px;margin:0 auto 2.5rem;font-weight:300;line-height:1.75}
+.contact-links{display:flex;justify-content:center;flex-wrap:wrap;gap:1rem;margin-top:2rem}
+.contact-link{display:flex;align-items:center;gap:.5rem;padding:.625rem 1.25rem;border:1px solid var(--border);border-radius:50px;text-decoration:none;color:var(--muted);font-size:.85rem;transition:border-color .2s,color .2s}
+.contact-link:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ── FOOTER ── */
+footer{border-top:1px solid var(--border);padding:1.5rem 3rem;display:flex;justify-content:space-between;align-items:center}
+footer p{font-size:.8rem;color:var(--muted)}
+footer .logo{font-family:'Playfair Display',serif;font-size:1rem;color:var(--muted)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem}
+  .nav-links a:not(.nav-cv){display:none}
+  .hero{padding:7rem 1.5rem 3rem}
+  .section{padding:4rem 1.5rem}
+  .about-grid{grid-template-columns:1fr}
+  .skills-section{padding:4rem 1.5rem}
+  .skills-grid{grid-template-columns:1fr 1fr}
+  .projects-section{padding:4rem 1.5rem}
+  .proj-item{grid-template-columns:auto 1fr;gap:1rem}
+  .proj-link{display:none}
+  .certs-header{padding:0 1.5rem}
+  .cert-carousel{padding:0 1.5rem}
+  .contact-section{padding:4rem 1.5rem}
+  footer{flex-direction:column;gap:.5rem;text-align:center;padding:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">SD</a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#certifications">Certs</a>
+    <a href="#contact">Contact</a>
+    <a href="https://srikanthdongde.github.io/Portfolio/Srikanth_CV.pdf" target="_blank" class="nav-cv">Download CV</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div>
+    <div class="availability"><i></i> Open to Work</div>
+    <div class="hero-tag"><span></span>Full Stack Developer</div>
+    <h1>Building <em>digital</em><br>experiences that<br>truly matter</h1>
+    <p class="hero-desc">Hi, I'm Srikanth Dongde — a MERN stack developer who crafts performant, scalable web applications from robust backends to polished frontends.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-light">See Projects</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+  </div>
+  <div class="tech-ticker">
+    <div class="ticker-track" id="ticker">
+      <span class="tick-item"><span>✦</span> React</span>
+      <span class="tick-item"><span>✦</span> Node.js</span>
+      <span class="tick-item"><span>✦</span> MongoDB</span>
+      <span class="tick-item"><span>✦</span> MySQL</span>
+      <span class="tick-item"><span>✦</span> Python</span>
+      <span class="tick-item"><span>✦</span> PHP</span>
+      <span class="tick-item"><span>✦</span> Tailwind CSS</span>
+      <span class="tick-item"><span>✦</span> JavaScript</span>
+      <span class="tick-item"><span>✦</span> TensorFlow</span>
+      <span class="tick-item"><span>✦</span> Git / GitHub</span>
+      <span class="tick-item"><span>✦</span> React</span>
+      <span class="tick-item"><span>✦</span> Node.js</span>
+      <span class="tick-item"><span>✦</span> MongoDB</span>
+      <span class="tick-item"><span>✦</span> MySQL</span>
+      <span class="tick-item"><span>✦</span> Python</span>
+      <span class="tick-item"><span>✦</span> PHP</span>
+      <span class="tick-item"><span>✦</span> Tailwind CSS</span>
+      <span class="tick-item"><span>✦</span> JavaScript</span>
+      <span class="tick-item"><span>✦</span> TensorFlow</span>
+      <span class="tick-item"><span>✦</span> Git / GitHub</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="section-tag"><span></span>About Me</div>
+  <div class="about-grid">
+    <div>
+      <h2>Developer who <em>loves</em> to build</h2>
+      <p class="about-text">I'm Srikanth Dongde, a Full Stack Developer from Lovely Professional University studying B.Tech in Computer Science. I specialize in the MERN stack and love building everything from finance tools to AI-powered platforms.<br><br>I'm passionate about clean code, great UX, and continuous learning — always exploring the latest in generative AI and web technology.</p>
+      <div class="about-pills" style="margin-top:1.5rem">
+        <div class="about-pill"><i>🎓</i><span>Lovely Professional University — B.Tech CS, 2023–Present</span></div>
+        <div class="about-pill"><i>📍</i><span>Nizamabad, Telangana — Open to remote & relocation</span></div>
+        <div class="about-pill"><i>🤖</i><span>AI & ML Enthusiast — TensorFlow · Generative AI</span></div>
+      </div>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card"><div class="stat-num">3+</div><div class="stat-label">Projects built</div></div>
+      <div class="stat-card"><div class="stat-num">5+</div><div class="stat-label">Certifications</div></div>
+      <div class="stat-card"><div class="stat-num">8+</div><div class="stat-label">Technologies</div></div>
+      <div class="stat-card" style="background:rgba(232,213,176,.06);border-color:rgba(232,213,176,.2)"><div class="stat-num" style="color:var(--accent)">∞</div><div class="stat-label">Curiosity</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<div class="skills-section" id="skills">
+  <div class="skills-inner">
+    <div class="section-tag"><span></span>Skills & Stack</div>
+    <h2>Tools I use to build <em>great things</em></h2>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-title">Languages</div>
+        <div class="skill-tags">
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">PHP</span>
+          <span class="skill-tag">C / C++</span>
+          <span class="skill-tag">SQL</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Frontend</div>
+        <div class="skill-tags">
+          <span class="skill-tag">React</span>
+          <span class="skill-tag">HTML / CSS</span>
+          <span class="skill-tag">Tailwind CSS</span>
+          <span class="skill-tag">Chart.js</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Backend & DB</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Node.js</span>
+          <span class="skill-tag">PHP Backend</span>
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">MongoDB</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Tools & Libs</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Git / GitHub</span>
+          <span class="skill-tag">NumPy / Pandas</span>
+          <span class="skill-tag">TensorFlow</span>
+          <span class="skill-tag">Jupyter</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section class="projects-section" id="projects">
+  <div class="section-tag"><span></span>Selected Projects</div>
+  <h2>Work I'm <em>proud</em> of</h2>
+  <div class="proj-list">
+    <div class="proj-item">
+      <div class="proj-num">01</div>
+      <div class="proj-info">
+        <h3>Finance Made Simple</h3>
+        <p>Full-stack personal finance tracker with an interactive analytics dashboard, secure auth, budget management, and CRUD operations for accurate financial data handling.</p>
+        <div class="proj-tags">
+          <span class="ptag">PHP</span><span class="ptag">MySQL</span><span class="ptag">Chart.js</span><span class="ptag">Tailwind</span>
+        </div>
+      </div>
+      <a href="#" class="proj-link">↗</a>
+    </div>
+    <div class="proj-item">
+      <div class="proj-num">02</div>
+      <div class="proj-info">
+        <h3>Bus & Cab Booking</h3>
+        <p>Transportation booking platform with user authentication, real-time seat availability, route search, and a fully responsive UI for seamless cross-device experience.</p>
+        <div class="proj-tags">
+          <span class="ptag">PHP</span><span class="ptag">MySQL</span><span class="ptag">Tailwind</span>
+        </div>
+      </div>
+      <a href="#" class="proj-link">↗</a>
+    </div>
+    <div class="proj-item">
+      <div class="proj-num">03</div>
+      <div class="proj-info">
+        <h3>Therapy.io</h3>
+        <p>AI voice-based mental wellness platform with real-time Speech-to-Text and Text-to-Speech using Web Speech API, delivering contextual emotional support responses.</p>
+        <div class="proj-tags">
+          <span class="ptag">JavaScript</span><span class="ptag">Web Speech API</span><span class="ptag">AI</span>
+        </div>
+      </div>
+      <a href="#" class="proj-link">↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<div class="certs-section" id="certifications">
+  <div class="certs-header">
+    <div class="section-tag"><span></span>Certifications</div>
+    <h2>Courses & <em>credentials</em><br>earned</h2>
+  </div>
+
+  <div class="cert-carousel-wrap">
+    <div class="cert-carousel" id="cert-carousel">
+
+      <!-- Card 1 — freeCodeCamp -->
+      <div class="cert-card">
+        <div class="cert-preview" style="background:#0A0A23">
+          <div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;text-align:center">
+            <div style="font-family:monospace;font-size:1.1rem;color:#fff;font-weight:700;border:2px solid #fff;padding:.5rem 1rem;margin-bottom:1rem">freeCodeCamp(&#x1F525;)</div>
+            <div style="font-size:.7rem;color:#aaa;margin-bottom:.375rem">This certifies that</div>
+            <div style="font-family:monospace;font-size:1.4rem;color:#fff;font-weight:700;margin-bottom:.375rem">srikanth</div>
+            <div style="font-size:.65rem;color:#aaa;margin-bottom:.25rem">successfully completed the</div>
+            <div style="font-family:monospace;font-size:.95rem;color:#fff;font-weight:700">Responsive Web Design</div>
+          </div>
+        </div>
+        <div class="cert-body">
+          <div class="cert-source">freeCodeCamp</div>
+          <div class="cert-name">Responsive Web Design Developer Certification</div>
+          <div class="cert-date">Nov 30, 2023 &nbsp;·&nbsp; ~300 hours</div>
+          <a href="https://freecodecamp.org/certification/fccce7aae32-69ad-4552-a334-65043142cc72/responsive-web-design" target="_blank" class="cert-verify">↗ Verify certificate</a>
+        </div>
+      </div>
+
+      <!-- Card 2 — Udemy AI Essentials -->
+      <div class="cert-card">
+        <div class="cert-preview" style="background:#f5f5f5">
+          <div style="width:100%;height:100%;padding:1.25rem;font-family:sans-serif">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.75rem">
+              <div style="font-size:1.1rem;font-weight:700;color:#1c1d1f">ûdemy</div>
+              <div style="font-size:.55rem;color:#999;text-align:right;line-height:1.4">Certificate no: UC-1c13c4fc-386f<br>ude.my/UC-1c13c4fc</div>
+            </div>
+            <div style="font-size:.6rem;color:#666;letter-spacing:.05em;text-transform:uppercase;margin-bottom:.25rem">Certificate of Completion</div>
+            <div style="font-size:1.05rem;font-weight:800;color:#1c1d1f;line-height:1.25;margin-bottom:.5rem">ChatGPT Made Easy: AI Essentials for Beginners</div>
+            <div style="font-size:.65rem;color:#555">Instructors <strong>Asif Farooqi, Abdullah Dar</strong></div>
+            <div style="margin-top:auto;padding-top:1.5rem">
+              <div style="font-size:1rem;font-weight:700;color:#1c1d1f">Srikanth Dongde</div>
+              <div style="font-size:.65rem;color:#666;margin-top:.15rem">Date <strong>Sept. 30, 2025</strong> &nbsp; Length <strong>37 total mins</strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="cert-body">
+          <div class="cert-source">Udemy</div>
+          <div class="cert-name">ChatGPT Made Easy: AI Essentials for Beginners</div>
+          <div class="cert-date">Sept 30, 2025 &nbsp;·&nbsp; 37 mins</div>
+          <a href="https://ude.my/UC-1c13c4fc-386f-4c0f-be12-5ebab6f7ce4a" target="_blank" class="cert-verify">↗ Verify certificate</a>
+        </div>
+      </div>
+
+      <!-- Card 3 — Udemy GenAI -->
+      <div class="cert-card">
+        <div class="cert-preview" style="background:#f5f5f5">
+          <div style="width:100%;height:100%;padding:1.25rem;font-family:sans-serif">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.75rem">
+              <div style="font-size:1.1rem;font-weight:700;color:#1c1d1f">ûdemy</div>
+              <div style="font-size:.55rem;color:#999;text-align:right;line-height:1.4">Certificate no: UC-b7c7e409-4873<br>ude.my/UC-b7c7e409</div>
+            </div>
+            <div style="font-size:.6rem;color:#666;letter-spacing:.05em;text-transform:uppercase;margin-bottom:.25rem">Certificate of Completion</div>
+            <div style="font-size:1.05rem;font-weight:800;color:#1c1d1f;line-height:1.25;margin-bottom:.5rem">Build Generative AI Apps and Solutions with No-Code Tools</div>
+            <div style="font-size:.65rem;color:#555">Instructors <strong>Henry Habib, The Intelligent Worker</strong></div>
+            <div style="margin-top:auto;padding-top:1rem">
+              <div style="font-size:1rem;font-weight:700;color:#1c1d1f">Srikanth Dongde</div>
+              <div style="font-size:.65rem;color:#666;margin-top:.15rem">Date <strong>Sept. 30, 2025</strong> &nbsp; Length <strong>5.5 total hours</strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="cert-body">
+          <div class="cert-source">Udemy</div>
+          <div class="cert-name">Build Generative AI Apps and Solutions with No-Code Tools</div>
+          <div class="cert-date">Sept 30, 2025 &nbsp;·&nbsp; 5.5 hours</div>
+          <a href="https://ude.my/UC-b7c7e409-4873-4798-a2c8-7437d480ac04" target="_blank" class="cert-verify">↗ Verify certificate</a>
+        </div>
+      </div>
+
+      <!-- Card 4 — freeCodeCamp repeat (infinite feel) -->
+      <div class="cert-card" style="opacity:.5">
+        <div class="cert-preview" style="background:#0A0A23">
+          <div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;text-align:center">
+            <div style="font-family:monospace;font-size:1.1rem;color:#fff;font-weight:700;border:2px solid #fff;padding:.5rem 1rem;margin-bottom:1rem">freeCodeCamp(&#x1F525;)</div>
+            <div style="font-size:.7rem;color:#aaa;margin-bottom:.375rem">More certifications</div>
+            <div style="font-family:monospace;font-size:1rem;color:#aaa">coming soon…</div>
+          </div>
+        </div>
+        <div class="cert-body">
+          <div class="cert-source">GFG / Others</div>
+          <div class="cert-name">More certifications in progress</div>
+          <div class="cert-date">2025 – ongoing</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="carousel-nav">
+    <button class="cnav-btn" id="prev-btn">←</button>
+    <button class="cnav-btn" id="next-btn">→</button>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-tag" style="justify-content:center"><span></span>Get In Touch<span></span></div>
+  <h2>Let's build something <em>great</em></h2>
+  <p>Open to full-time roles, freelance projects and interesting collaborations. Drop me a message anytime — I'm always happy to talk.</p>
+  <a href="mailto:srikanthdongde@gmail.com" class="btn-light" style="display:inline-block;text-decoration:none">Say Hello ↗</a>
+  <div class="contact-links">
+    <a href="mailto:srikanthdongde@gmail.com" class="contact-link">✉ srikanthdongde@gmail.com</a>
+    <a href="https://www.linkedin.com/in/srikanth-dongde-64108828b/" target="_blank" class="contact-link">in LinkedIn</a>
+    <a href="https://github.com/srikanthdongde" target="_blank" class="contact-link">⌥ GitHub</a>
+    <a href="tel:+919676734166" class="contact-link">☏ +91 9676734166</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="logo">Srikanth Dongde</span>
+  <p>© 2025 — All rights reserved</p>
+</footer>
+
+<script>
+// Carousel drag scroll
+var carousel = document.getElementById('cert-carousel');
+var isDown = false, startX, scrollLeft;
+carousel.addEventListener('mousedown', function(e){isDown=true;carousel.classList.add('dragging');startX=e.pageX-carousel.offsetLeft;scrollLeft=carousel.scrollLeft});
+carousel.addEventListener('mouseleave', function(){isDown=false;carousel.classList.remove('dragging')});
+carousel.addEventListener('mouseup', function(){isDown=false;carousel.classList.remove('dragging')});
+carousel.addEventListener('mousemove', function(e){if(!isDown)return;e.preventDefault();var x=e.pageX-carousel.offsetLeft;var walk=(x-startX)*1.5;carousel.scrollLeft=scrollLeft-walk});
+
+// Touch support
+carousel.addEventListener('touchstart', function(e){startX=e.touches[0].pageX-carousel.offsetLeft;scrollLeft=carousel.scrollLeft},{passive:true});
+carousel.addEventListener('touchmove', function(e){var x=e.touches[0].pageX-carousel.offsetLeft;carousel.scrollLeft=scrollLeft-(x-startX)*1.5},{passive:true});
+
+// Nav buttons
+document.getElementById('next-btn').addEventListener('click', function(){carousel.scrollBy({left:400,behavior:'smooth'})});
+document.getElementById('prev-btn').addEventListener('click', function(){carousel.scrollBy({left:-400,behavior:'smooth'})});
+</script>
+</body>
+</html>
